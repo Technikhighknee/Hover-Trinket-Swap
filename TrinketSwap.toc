@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: TrinketSwap
+## Author: Technikhighknee
+## Version: 1.0
+## Dependencies: Ace3, LibFlyout-1.0, LibInventory-1.0
+## SavedVariables: TrinketSwapDB
+
+TrinketSwap.lua
