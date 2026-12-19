@@ -2,7 +2,8 @@
 ## Title: Hover Trinket Swap
 ## Notes: Simple hover-based trinket swapping. No bs.
 ## Author: Technikhighknee
-## Version: 1.0
+## Version: @project-version@
+## X-Curse-Project-ID: 1885571
 ## OptionalDeps: Ace3, Technikhighknee-LibFlyout, Technikhighknee-LibInventory
 ## SavedVariables: HoverTrinketSwapDB
 
