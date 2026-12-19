@@ -1,0 +1,58 @@
+$ErrorActionPreference = "Stop";
+
+$Cache = "$PSScriptRoot\.externals";
+$Dist = "$PSScriptRoot\dist";
+$Build = "$Dist\HoverTrinketSwap";
+
+$Repositories = @{
+    "Ace3" = "https://github.com/WoWUIDev/Ace3.git"
+    "Technikhighknee-LibFlyout" = "https://github.com/Technikhighknee/Technikhighknee-LibFlyout.git"
+    "Technikhighknee-LibInventory" = "https://github.com/Technikhighknee/Technikhighknee-LibInventory.git"
+};
+
+$Libraries = @{
+    "LibStub" = "Ace3\LibStub\LibStub.lua"
+    "CallbackHandler-1.0" = "Ace3\CallbackHandler-1.0\CallbackHandler-1.0.lua"
+    "AceAddon-3.0" = "Ace3\AceAddon-3.0\AceAddon-3.0.lua"
+    "AceEvent-3.0" = "Ace3\AceEvent-3.0\AceEvent-3.0.lua"
+    "AceConsole-3.0" = "Ace3\AceConsole-3.0\AceConsole-3.0.lua"
+    "AceDB-3.0" = "Ace3\AceDB-3.0\AceDB-3.0.lua"
+    "Technikhighknee-LibFlyout" = "Technikhighknee-LibFlyout\Flyout.lua"
+    "Technikhighknee-LibInventory" = "Technikhighknee-LibInventory\Inventory.lua"
+};
+
+New-Item -ItemType Directory -Force -Path $Cache, $Dist | Out-Null;
+
+foreach ($Repo in $Repositories.GetEnumerator()) {
+    if (-not (Test-Path "$Cache\$($Repo.Key)")) {
+        git clone --depth 1 $Repo.Value "$Cache\$($Repo.Key)";
+
+        if ($LASTEXITCODE -ne 0) {
+            throw "Failed to clone $($Repo.Key)";
+        }
+    }
+}
+
+try {
+    New-Item -ItemType Directory -Force -Path $Build | Out-Null;
+
+    Copy-Item "$PSScriptRoot\HoverTrinketSwap.lua" $Build;
+    Copy-Item "$PSScriptRoot\HoverTrinketSwap.toc" $Build;
+
+    foreach ($Lib in $Libraries.GetEnumerator()) {
+        $Target = "$Build\Libs\$($Lib.Key)";
+
+        New-Item -ItemType Directory -Force -Path $Target | Out-Null;
+        Copy-Item "$Cache\$($Lib.Value)" $Target;
+    }
+
+    Compress-Archive `
+        -Path $Build `
+        -DestinationPath "$Dist\HoverTrinketSwap.zip" `
+        -Force;
+}
+finally {
+    if (Test-Path $Build) {
+        Remove-Item $Build -Recurse -Force;
+    }
+}
