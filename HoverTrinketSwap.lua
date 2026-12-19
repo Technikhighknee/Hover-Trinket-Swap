@@ -1,11 +1,11 @@
 local Addon = LibStub("AceAddon-3.0"):NewAddon(
-    "TrinketSwap",
+    "HoverTrinketSwap",
     "AceEvent-3.0",
     "AceConsole-3.0"
 );
 
-local Flyout = LibStub("LibFlyout-1.0");
-local Inventory = LibStub("LibInventory-1.0");
+local Flyout = LibStub("Technikhighknee-LibFlyout");
+local Inventory = LibStub("Technikhighknee-LibInventory");
 
 local SIZE, GAP = 36, 4;
 
@@ -18,11 +18,11 @@ local defaults = {
 
 function Addon:OnInitialize()
     self.db = LibStub("AceDB-3.0"):New(
-        "TrinketSwapDB", defaults, true
+        "HoverTrinketSwapDB", defaults, true
     );
 
-    self:RegisterChatCommand("trinketswap", "ResetPosition");
-    self:RegisterChatCommand("ts", "ResetPosition");
+    self:RegisterChatCommand("hovertrinketswap", "ResetPosition");
+    self:RegisterChatCommand("hts", "ResetPosition");
 end
 
 function Addon:OnEnable()

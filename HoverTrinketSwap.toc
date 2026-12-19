@@ -1,0 +1,20 @@
+## Interface: 16001
+## Title: Hover Trinket Swap
+## Notes: Simple hover-based trinket swapping. No bs.
+## Author: Technikhighknee
+## Version: 1.0
+## OptionalDeps: Ace3, Technikhighknee-LibFlyout, Technikhighknee-LibInventory
+## SavedVariables: HoverTrinketSwapDB
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+
+Libs\AceAddon-3.0\AceAddon-3.0.lua
+Libs\AceEvent-3.0\AceEvent-3.0.lua
+Libs\AceConsole-3.0\AceConsole-3.0.lua
+Libs\AceDB-3.0\AceDB-3.0.lua
+
+Libs\Technikhighknee-LibFlyout\Flyout.lua
+Libs\Technikhighknee-LibInventory\Inventory.lua
+
+HoverTrinketSwap.lua
