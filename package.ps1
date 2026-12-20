@@ -17,7 +17,15 @@ $Libraries = @{
     "AceEvent-3.0" = "Ace3\AceEvent-3.0\AceEvent-3.0.lua"
     "AceConsole-3.0" = "Ace3\AceConsole-3.0\AceConsole-3.0.lua"
     "AceDB-3.0" = "Ace3\AceDB-3.0\AceDB-3.0.lua"
-    "Technikhighknee-LibFlyout" = "Technikhighknee-LibFlyout\Flyout.lua"
+
+    "Technikhighknee-LibFlyout" = @(
+        "Technikhighknee-LibFlyout\Core.lua"
+        "Technikhighknee-LibFlyout\Visuals.lua"
+        "Technikhighknee-LibFlyout\Tooltip.lua"
+        "Technikhighknee-LibFlyout\Flyout.lua"
+        "Technikhighknee-LibFlyout\LibFlyout.xml"
+    )
+    
     "Technikhighknee-LibInventory" = "Technikhighknee-LibInventory\Inventory.lua"
 };
 
@@ -43,7 +51,10 @@ try {
         $Target = "$Build\Libs\$($Lib.Key)";
 
         New-Item -ItemType Directory -Force -Path $Target | Out-Null;
-        Copy-Item "$Cache\$($Lib.Value)" $Target;
+        
+        foreach ($Source in @($Lib.Value)) {
+            Copy-Item "$Cache\$Source" $Target;
+        }
     }
 
     Compress-Archive `
