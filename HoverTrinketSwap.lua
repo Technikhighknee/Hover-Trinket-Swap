@@ -27,8 +27,13 @@ local defaults = {
 
 function Addon:OnInitialize()
     self.db = LibStub("AceDB-3.0"):New(
-        "HoverTrinketSwapDB", defaults, true
+        "HoverTrinketSwapDB", defaults
     );
+
+    if self.db:GetCurrentProfile() == "Default" then
+        self.db:SetProfile(self.db.keys.char);
+        self.db:CopyProfile("Default", true);
+    end
 
     self:RegisterChatCommand("hovertrinketswap", "ResetPosition");
     self:RegisterChatCommand("hts", "ResetPosition");
@@ -37,7 +42,7 @@ function Addon:OnInitialize()
 
     lifecycle:RegisterEvent("PLAYER_REGEN_ENABLED");
 
-    lifecycle:SetScript("OnEvent", function() 
+    lifecycle:SetScript("OnEvent", function()
         if self.active then
             self:ShowView();
         elseif self.frame then
