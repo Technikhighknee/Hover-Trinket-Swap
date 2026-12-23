@@ -156,7 +156,11 @@ function Addon:CreateView()
 
         button.slot = slot;
 
-        button:SetNormalTexture(134400);
+        local _, emptyTexture =
+            C_PaperDollInfo.GetInventorySlotInfoForInvSlot(slot);
+
+        button.emptyTexture = emptyTexture;
+        button:SetNormalTexture(emptyTexture);
 
         button.cooldown = Flyout:CreateCooldown(button);
         button.marker = Flyout:CreateMarker(button);
@@ -326,7 +330,7 @@ function Addon:Refresh()
 
     for slot, button in pairs(self.slots) do
         button:GetNormalTexture():SetTexture(
-            GetInventoryItemTexture("player", slot) or 134400
+            GetInventoryItemTexture("player", slot) or button.emptyTexture
         );
     end
 

@@ -2,6 +2,9 @@ v1.1.1
 [Fixes]
 - The queue would just give you a confused look if you queued a swap while casting (e.g. while mounting up).
 
+[Minor improvements]
+- Empty trinket slots now look like empty trinket slots instead of question marks.
+
 [Boring internal stuff]
 - Improved equipment queue handling. The queue now only listens for events when needed.
 
