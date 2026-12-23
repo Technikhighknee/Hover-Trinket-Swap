@@ -1,3 +1,17 @@
+v1.2.0
+
+#For players
+[Shiny new additions]
+- Added a minimap button [yikes] to toggle visibility.
+- Characters now have their own profiles. Sharing is caring, but not in this case.
+
+[Minor improvements]
+- The addon now has its own icon ingame.
+
+# For nerds
+[Boring internal stuff]
+- Integrated LibDataBroker-1.1 and LibDBIcon-1.0.
+
 v1.1.1
 
 # For players

@@ -6,6 +6,8 @@ local Addon = LibStub("AceAddon-3.0"):NewAddon(
 
 local Flyout = LibStub("Technikhighknee-LibFlyout");
 local Inventory = LibStub("Technikhighknee-LibInventory");
+local DataBroker = LibStub("LibDataBroker-1.1");
+local MinimapIcon = LibStub("LibDBIcon-1.0");
 
 local SIZE, GAP = 36, 4;
 local QUEUED_ICON = 134376;
@@ -21,7 +23,11 @@ local defaults = {
     profile = {
         x = -200,
         y = -100,
-        direction = "RIGHT"
+        direction = "RIGHT",
+        visible = true,
+        minimap = {
+            minimapPos = 225
+        }
     }
 };
 
@@ -38,16 +44,14 @@ function Addon:OnInitialize()
     self:RegisterChatCommand("hovertrinketswap", "ResetPosition");
     self:RegisterChatCommand("hts", "ResetPosition");
 
+    self:CreateMinimapButton();
+
     local lifecycle = CreateFrame("Frame");
 
     lifecycle:RegisterEvent("PLAYER_REGEN_ENABLED");
 
     lifecycle:SetScript("OnEvent", function()
-        if self.active then
-            self:ShowView();
-        elseif self.frame then
-            self.frame:Hide();
-        end
+        self:UpdateView();
     end);
 end
 
@@ -83,11 +87,14 @@ function Addon:OnEnable()
         "PLAYER_REGEN_DISABLED", "FinishDrag"
     );
 
-    self:ShowView();
+    MinimapIcon:Show(self:GetName());
+    self:UpdateView();
 end
 
 function Addon:OnDisable()
     self.active = false;
+
+    MinimapIcon:Hide(self:GetName());
 
     Inventory.UnregisterCallback(
         self, "InventoryChanged"
@@ -111,8 +118,47 @@ function Addon:OnDisable()
     end
 end
 
-function Addon:ShowView()
+function Addon:CreateMinimapButton()
+    local launcher = DataBroker:NewDataObject(self:GetName(), {
+        type = "launcher",
+        text = "Hover Trinket Swap",
+        icon = "Interface\\AddOns\\HoverTrinketSwap\\Icon.tga",
+
+        OnClick = function(_, button)
+            if self.active and button == "LeftButton" then
+                self:ToggleView();
+            end
+        end,
+
+        OnTooltipShow = function (tooltip)
+            tooltip:AddLine("Hover Trinket Swap");
+        end
+    });
+
+    MinimapIcon:Register(
+        self:GetName(),
+        launcher,
+        self.db.profile.minimap
+    );
+end
+
+function Addon:ToggleView()
+    self.db.profile.visible = not self.db.profile.visible;
+    self:UpdateView();
+end
+
+function Addon:UpdateView()
     if InCombatLockdown() then return end;
+
+    if not self.active or not self.db.profile.visible then
+        if self.frame then
+            self.tooltip:Hide();
+            self.menu:Close();
+            self.frame:Hide();
+        end
+
+        return;
+    end
 
     if not self.frame then
         self:CreateView();

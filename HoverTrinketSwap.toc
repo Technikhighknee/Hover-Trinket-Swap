@@ -3,6 +3,7 @@
 ## Notes: Simple hover-based trinket swapping. No bs.
 ## Author: Technikhighknee
 ## Version: @project-version@
+## IconTexture: Interface\AddOns\HoverTrinketSwap\Icon.tga
 ## X-Curse-Project-ID: 1885571
 ## OptionalDeps: Ace3, Technikhighknee-LibFlyout, Technikhighknee-LibInventory
 ## SavedVariables: HoverTrinketSwapDB
@@ -14,6 +15,9 @@ Libs\AceAddon-3.0\AceAddon-3.0.lua
 Libs\AceEvent-3.0\AceEvent-3.0.lua
 Libs\AceConsole-3.0\AceConsole-3.0.lua
 Libs\AceDB-3.0\AceDB-3.0.lua
+
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
 
 Libs\Technikhighknee-LibFlyout\LibFlyout.xml
 Libs\Technikhighknee-LibInventory\LibInventory.xml
