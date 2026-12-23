@@ -222,8 +222,9 @@ function Addon:CreateView()
         );
 
         button:SetAttribute("useOnKeyDown", false);
-        button:SetAttribute("item1", tostring(slot));
+        button:SetAttribute("*item1", tostring(slot));
         button:SetAttribute("shift-type1", "");
+        button:SetAttribute("checkselfcast", true);
 
         button:HookScript("OnClick", function(_, mouseButton)
             if not self.active
@@ -389,8 +390,8 @@ function Addon:Refresh()
                 and "item"
                 or nil;
 
-            if button:GetAttribute("type1") ~= action then
-                button:SetAttribute("type1", action);
+            if button:GetAttribute("*type1") ~= action then
+                button:SetAttribute("*type1", action);
             end
         end
     end

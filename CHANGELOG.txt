@@ -1,3 +1,8 @@
+v1.2.1
+#For players
+[Fixes]
+- Trinket buttons now respect your configured self-cast modifier (default ALT key)
+
 v1.2.0
 
 #For players
