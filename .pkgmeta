@@ -1,5 +1,6 @@
 package-as: HoverTrinketSwap
 
+manual-changelog: CHANGELOG.txt
 enable-nolib-creation: no
 
 externals:

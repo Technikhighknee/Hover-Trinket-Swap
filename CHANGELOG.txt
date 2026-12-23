@@ -1,0 +1,28 @@
+v1.1.1
+[Fixes]
+- The queue would just give you a confused look if you queued a swap while casting (e.g. while mounting up).
+
+[Boring internal stuff]
+- Improved equipment queue handling. The queue now only listens for events when needed.
+
+v1.1.0
+[Shiny new additions]
+- Left-click to use equipped trinkets, even during combat.
+- Right-click to swap the two equipped trinkets.
+- Trinket swaps can now be queued during combat.
+- Select a queued trinket again to cancel the request.
+- Added visual indicators for queued trinkets.
+- Added cooldown displays to equipped trinkets and trinkets in the flyout.
+- Shift + right-click to rotate the layout and flyout direction clockwise.
+- Made tooltip positioning and hover behavior bearable.
+- Removed automatic item comparison tooltips.
+
+v1.0.0
+[Meta information]
+- Initial release.
+
+[Shiny new additions]
+- Hover over either trinket slot to see available trinkets.
+- Click a trinket in the flyout to equip it.
+- Shift + drag to move trinket slots.
+- Use /hts or /hovertrinketswap to reset their position.
