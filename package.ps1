@@ -26,17 +26,33 @@ $Libraries = @{
         "Technikhighknee-LibFlyout\LibFlyout.xml"
     )
     
-    "Technikhighknee-LibInventory" = "Technikhighknee-LibInventory\Inventory.lua"
+    "Technikhighknee-LibInventory" = @(
+        "Technikhighknee-LibInventory\Core.lua"
+        "Technikhighknee-LibInventory\Inventory.lua"
+        "Technikhighknee-LibInventory\Equipment.lua"
+        "Technikhighknee-LibInventory\EquipQueue.lua"
+        "Technikhighknee-LibInventory\LibInventory.xml"
+    )
 };
 
 New-Item -ItemType Directory -Force -Path $Cache, $Dist | Out-Null;
 
 foreach ($Repo in $Repositories.GetEnumerator()) {
-    if (-not (Test-Path "$Cache\$($Repo.Key)")) {
-        git clone --depth 1 $Repo.Value "$Cache\$($Repo.Key)";
+    $Path = "$Cache\$($Repo.Key)";
+
+    if (-not (Test-Path $Path)) {
+        Write-Host "Cloning $($Repo.Key)...";
+        git clone --depth 1 $Repo.Value $Path;
 
         if ($LASTEXITCODE -ne 0) {
             throw "Failed to clone $($Repo.Key)";
+        }
+    } else {
+        Write-Host "Updating $($Repo.Key)...";
+        git -C $Path pull --ff-only;
+
+        if ($LASTEXITCODE -ne 0) {
+            throw "Failed to update $($Repo.Key)";
         }
     }
 }

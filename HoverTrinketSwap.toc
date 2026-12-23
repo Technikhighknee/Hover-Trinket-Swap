@@ -16,6 +16,6 @@ Libs\AceConsole-3.0\AceConsole-3.0.lua
 Libs\AceDB-3.0\AceDB-3.0.lua
 
 Libs\Technikhighknee-LibFlyout\LibFlyout.xml
-Libs\Technikhighknee-LibInventory\Inventory.lua
+Libs\Technikhighknee-LibInventory\LibInventory.xml
 
 HoverTrinketSwap.lua
