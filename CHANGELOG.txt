@@ -1,14 +1,23 @@
 v1.1.1
+
+# For players
 [Fixes]
 - The queue would just give you a confused look if you queued a swap while casting (e.g. while mounting up).
+- Clicking an empty trinket slot would cause WoW to throw a Lua error.
 
 [Minor improvements]
 - Empty trinket slots now look like empty trinket slots instead of question marks.
 
+# For nerds
 [Boring internal stuff]
 - Improved equipment queue handling. The queue now only listens for events when needed.
 
+[Even more boring internal stuff]
+- Split Technikhighknee-LibInventory into multiple files.
+
 v1.1.0
+
+# For players
 [Shiny new additions]
 - Left-click to use equipped trinkets, even during combat.
 - Right-click to swap the two equipped trinkets.
@@ -21,8 +30,11 @@ v1.1.0
 - Removed automatic item comparison tooltips.
 
 v1.0.0
+
+# For players & nerds
 [Meta information]
 - Initial release.
+- I'm a nerd
 
 [Shiny new additions]
 - Hover over either trinket slot to see available trinkets.

@@ -171,7 +171,6 @@ function Addon:CreateView()
         );
 
         button:SetAttribute("useOnKeyDown", false);
-        button:SetAttribute("type1", "item");
         button:SetAttribute("item1", tostring(slot));
         button:SetAttribute("shift-type1", "");
 
@@ -330,8 +329,19 @@ function Addon:Refresh()
 
     for slot, button in pairs(self.slots) do
         button:GetNormalTexture():SetTexture(
-            GetInventoryItemTexture("player", slot) or button.emptyTexture
+            GetInventoryItemTexture("player", slot)
+                or button.emptyTexture
         );
+
+        if not InCombatLockdown() then
+            local action = GetInventoryItemID("player", slot)
+                and "item"
+                or nil;
+
+            if button:GetAttribute("type1") ~= action then
+                button:SetAttribute("type1", action);
+            end
+        end
     end
 
     if self.menu:GetAnchor() then
